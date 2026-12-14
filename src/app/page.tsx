@@ -138,7 +138,7 @@ export default function Tour() {
                   />
                   <Image
                     src={`/photos/${pic}-1550.webp`}
-                    alt=""
+                    alt={credits[k][0].split(" · ")[0]}
                     fill
                     unoptimized
                     loading={i === 1 ? "eager" : "lazy"}
