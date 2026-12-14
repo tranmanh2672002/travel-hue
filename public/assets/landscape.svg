@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="none">
+<defs>
+<linearGradient id="wash" x2="0" y2="1"><stop stop-color="#477d78"/><stop offset="1" stop-color="#fdf4e2"/></linearGradient>
+<filter id="ink" x="-10%" width="120%"><feTurbulence baseFrequency=".018 .042" numOctaves="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="38"/></filter>
+<path id="cloud" d="M0 45h130c20 0 20-21 3-21-13 0-13 13-5 13h97c26 0 26-27 6-27-12 0-16 15-5 15h72c13 0 13 14 1 14h-37c-11 0-11 13 0 13h165M49 56h145c13 0 13 16 0 16h-32m120-11h91M137 16h64c8-27 45-28 53 0h79"/>
+</defs>
+<g filter="url(#ink)" fill="url(#wash)">
+<path opacity=".26" d="M-30 166L80 215 130 199 280 337 396 285 536 395 835 420 997 308 1045 326 1210 211 1250 241 1402 136 1480 175V630H-30Z"/>
+<path opacity=".46" d="M-30 313L124 230 157 274 201 265 320 390 430 356 596 480 930 449 1095 330 1180 357 1260 260 1290 285 1400 175 1480 229V630H-30Z"/>
+<path opacity=".72" d="M-30 234L63 322 105 303 267 440 490 490 1000 500 1120 397 1210 420 1320 315 1360 332 1490 237V630H-30Z"/>
+</g>
+<g fill="none" stroke="#bd8842" stroke-width="1.45" opacity=".75"><use href="#cloud" transform="translate(-94 122) scale(1.18)"/><use href="#cloud" transform="translate(1050 185) scale(1.15)"/><use href="#cloud" transform="translate(257 211) scale(.5)"/></g>
+</svg>

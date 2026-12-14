@@ -1,49 +1,1142 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "Bona Nova";
+  src: url(/fonts/BonaNova-Regular.ttf) format("truetype");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Bona Nova";
+  src: url(/fonts/BonaNova-Bold.ttf) format("truetype");
+  font-display: swap;
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Bona Nova";
+  src: url(/fonts/BonaNova-Italic.ttf) format("truetype");
+  font-display: swap;
+  font-weight: 400;
+  font-style: italic;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff8e9;
+  color: #173f3b;
+  font:
+    18px "Bona Nova",
+    sans-serif;
+}
+button,
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+main {
+  height: 100dvh;
+  overflow-y: auto;
+  position: relative;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  outline-offset: -4px;
+}
+section {
+  min-height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#fffaf0, #f8ecd3);
+}
+section:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/assets/grain.svg);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+header,
+footer {
+  position: fixed;
+  z-index: 3;
+  left: 4.4%;
+  right: 4.4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+header {
+  top: 3.5vh;
+}
+button,
+footer div {
+  pointer-events: auto;
+}
+.logo,
+.menu,
+footer span,
+footer div,
+footer button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  font:
+    bold 36px "Bona Nova",
+    serif;
+  letter-spacing: -2px;
+}
+.menu {
+  font-size: 17px;
+  font-weight: bold;
+}
+.menu i {
+  width: 27px;
+  height: 10px;
+  border-block: 2px solid;
+}
+.hero {
+  height: 100%;
+  min-height: 590px;
+}
+.sky,
+.gate,
+.photo {
+  position: absolute;
+  width: 100%;
+  pointer-events: none;
+}
+.sky {
+  height: 80%;
+  top: 4%;
+  background: url(/assets/landscape.svg) center/100% 100%;
+  transform: translateY(calc(var(--shift, 0px) * -0.48));
+}
+.title {
+  text-align: center;
+  position: absolute;
+  top: 16%;
+  width: 100%;
+  transform: translateY(calc(var(--shift, 0px) * -0.26));
+  z-index: 1;
+  animation: appear 1s;
+}
+.script {
+  font:
+    italic clamp(38px, 6vh, 74px)/1.16 "Bona Nova",
+    serif;
+  color: #a44728;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.script:before,
+.script:after {
+  content: "";
+  width: 76px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b2773e);
+}
+.script:after {
+  transform: rotate(180deg);
+}
+/* Bona Nova has no 600 cut. Thicken Regular slightly instead of falling back to Bold. */
+@font-face {
+  font-family: "Bona Nova";
+  src: url(/fonts/BonaNova-Regular.ttf) format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+h1,
+h2,
+h3 {
+  -webkit-text-stroke: 0.018em currentColor;
+}
+h1 {
+  font:
+    600 min(9.4vw, 14vh)/1.14 "Bona Nova",
+    serif;
+  margin: 1vh 0 2vh;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  color: #133f3d;
+}
+.route,
+small,
+footer > button {
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+em {
+  color: #b36b3b;
+  font:
+    12px "Bona Nova",
+    serif;
+  margin: 0 12px;
+}
+.gate {
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 18%);
+  width: max(100%, 138vh);
+  height: 65%;
+  object-fit: fill;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 75% 0 0;
+  background: linear-gradient(transparent, #121311bd);
+  z-index: 1;
+  pointer-events: none;
+}
+footer {
+  bottom: max(4vh, env(safe-area-inset-bottom));
+  color: white;
+}
+footer > span {
+  font:
+    20px "Bona Nova",
+    serif;
+}
+footer i {
+  width: 45px;
+  height: 1px;
+  background: currentColor;
+}
+footer > button {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  flex-direction: column;
+  font-size: 12px;
+  white-space: nowrap;
+}
+footer b {
+  font: 26px Arial;
+  animation: float 2s infinite;
+}
+footer div button,
+.close {
+  border: 1px solid;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  font-size: 22px;
+}
+.mobile {
+  display: none;
+}
+.ink {
+  color: #163e39;
+}
+.ink div {
+  color: white;
+}
+nav {
+  position: fixed;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+}
+nav button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 24px;
+}
+nav button:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 0 3px #533c2c;
+}
+nav button[aria-current]:before {
+  background: #a5472a;
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+body:has(.hero + .active),
+body:has(.story.active) {
+  --menu: white;
+}
+body:has(.story.active) .menu {
+  color: white;
+  text-shadow: 0 1px 6px #222;
+}
+body:has(.story.active) nav {
+  color: white;
+}
+.story {
+  display: flex;
+  align-items: center;
+}
+.photo {
+  right: 0;
+  inset-block: 0;
+  width: 48%;
+  overflow: hidden;
+  background: #143d39;
+}
+.photo img {
+  object-fit: cover;
+  transform: translateY(calc(var(--shift, 0px) * -0.16)) scale(1.34);
+}
+.photo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0006, transparent 24%, transparent 72%, #0007);
+}
+article {
+  padding: 125px 0;
+  margin-left: 7%;
+  width: 39%;
+  max-width: 640px;
+}
+.active article {
+  animation: appear 0.65s both;
+}
+small {
+  color: #a44728;
+}
+h2,
+h3 {
+  font:
+    600 clamp(42px, 4.3vw, 82px)/1.13 "Bona Nova",
+    serif;
+  margin: 24px 0;
+  letter-spacing: -0.024em;
+}
+p {
+  line-height: 1.55;
+  font-size: clamp(18px, 1.42vw, 23px);
+  max-width: 48ch;
+}
+strong {
+  font:
+    700 23px "Bona Nova",
+    serif;
+}
+.action {
+  margin-top: 18px;
+  border-radius: 40px;
+  background: #143f39;
+  color: white;
+  padding: 16px 24px;
+}
+.again {
+  padding: 14px;
+  text-decoration: underline;
+}
+.row,
+.policy {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid #16443d44;
+  padding: 13px 0;
+  line-height: 1.4;
+  text-align: left;
+  width: 100%;
+}
+.row b {
+  flex: 0 0 106px;
+}
+.policy {
+  justify-content: space-between;
+}
+.price {
+  font-size: clamp(30px, 4vw, 75px);
+  color: #a44728;
+}
+.price span {
+  font-size: 0.49em;
+}
+dialog {
+  padding: 0;
+  width: min(94%, 540px);
+  max-height: 85dvh;
+  border: none;
+  background: #fff9ef;
+  color: inherit;
+  border-radius: 18px;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #0c2421aa;
+}
+aside {
+  padding: 28px;
+}
+h3 {
+  font-size: 34px;
+  margin: 4px 50px 18px 0;
+}
+.close {
+  float: right;
+  position: sticky;
+  top: 12px;
+  background: #fff9ef;
+}
+aside p {
+  font-size: 16px;
+}
+button:hover:not(:disabled) {
+  opacity: 0.78;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 8px 0;
+  }
+}
+@keyframes float {
+  50% {
+    translate: 0 6px;
+  }
+}
+@media (max-width: 800px) {
+  header {
+    top: 20px;
+    left: 6%;
+    right: 6%;
+  }
+  .logo {
+    font-size: 29px;
+    gap: 7px;
+  }
+  .logo svg {
+    width: 38px;
+  }
+  .menu {
+    font-size: 16px;
+  }
+  .title {
+    top: 21%;
+  }
+  .script {
+    font-size: clamp(34px, 10vw, 54px);
+  }
+  h1 {
+    font-size: min(14.2vw, 11vh);
+    margin: 2vh 0;
+  }
+  .route {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+  }
+  em {
+    margin: 0 4px;
+    font-size: 8px;
+  }
+  .sky {
+    top: 25%;
+    height: 48%;
+    width: 145%;
+    left: -22%;
+  }
+  .gate {
+    width: 178%;
+    height: 54%;
+    transform: translate(-50%, 9%);
+    object-fit: cover;
+  }
+  .hero:before {
+    inset: 70% 0 0;
+  }
+  nav {
+    display: none;
+  }
+  footer {
+    bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  footer > span {
+    font-size: 16px;
+    gap: 6px;
+  }
+  footer i {
+    width: 16px;
+  }
+  footer div {
+    gap: 6px;
+  }
+  footer div button {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+  footer > button {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    gap: 3px;
+  }
+  .desktop {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  .story {
+    display: block;
+    padding-top: 32svh;
+  }
+  .photo {
+    height: 32svh;
+    width: 100%;
+  }
+  .photo img {
+    transform: translateY(calc(var(--shift, 0px) * -0.08)) scale(1.5);
+  }
+  article {
+    padding: 4vh 7vw 102px;
+    width: auto;
+    margin: 0;
+  }
+  h2 {
+    font-size: clamp(32px, 8.7vw, 48px);
+    margin: 12px 0;
+  }
+  small {
+    font-size: 12px;
+  }
+  p {
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+  .action {
+    margin-top: 6px;
+    padding: 13px 18px;
+  }
+  .row,
+  .policy {
+    font-size: 16px;
+    padding: 9px 0;
+    gap: 8px;
+  }
+  .row b {
+    flex-basis: 90px;
+  }
+  .ink div {
+    color: inherit;
+  }
+  body:has(.story.active) header {
+    color: white;
+    text-shadow: 0 1px 6px #222;
+    background: linear-gradient(#10282299, transparent);
+    inset: 0 0 auto;
+    padding: 18px 6% 25px;
+  }
+  .ink {
+    background: linear-gradient(transparent, #faefd9 30%);
+    inset: auto 0 0;
+    padding: 25px 4% max(20px, env(safe-area-inset-bottom));
+  }
+  .ink > button {
+    bottom: 20px;
+  }
+  .price {
+    font-size: min(10.2vw, 46px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  .photo img,
+  .sky,
+  .title {
+    transform: none;
+  }
+}
+.sky:before {
+  content: "";
+  position: absolute;
+  left: 84%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  width: min(10vw, 18vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #df8250;
+  opacity: 0.55;
+}
+.flight {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #984927;
+  font:
+    italic 18px "Bona Nova",
+    serif;
+}
+.flight svg {
+  width: 106px;
+}
+.active .flight path {
+  stroke-dasharray: 180;
+  animation: draw 1.7s ease-out;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 180;
+  }
+}
+.fan {
+  position: absolute;
+  width: min(22vw, 320px);
+  bottom: 0;
+  right: 15%;
+  filter: drop-shadow(0 6px 10px #42140055);
+}
+.active .fan {
+  animation: fan 1.4s both;
+  transform-origin: bottom;
+}
+@keyframes fan {
+  from {
+    scale: 0.12 1;
+    opacity: 0;
+  }
+}
+@media (min-width: 801px) {
+  .ink > button {
+    left: 40%;
+  }
+  h2 {
+    text-wrap: balance;
+  }
+  nav button:before {
+    background: #fbf2de;
+    box-shadow: 0 0 2px 1px #4b302677;
+  }
+}
+@media (max-width: 800px) {
+  .sky:before {
+    left: 77%;
+    width: 16vw;
+    top: 43%;
+  }
+  .sky {
+    top: 30%;
+    height: 43%;
+  }
+  .story:not(#slide-9) {
+    padding-top: 41svh;
+  }
+  .story:not(#slide-9) .photo {
+    height: 41svh;
+  }
+  .story:before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 23svh;
+    background: url(/assets/landscape.svg) bottom/100% 100%;
+    opacity: 0.24;
+    pointer-events: none;
+  }
+  .fan {
+    width: 36vw;
+    top: 41svh;
+    right: 5%;
+    transform: translateY(-98%);
+  }
+  article {
+    position: relative;
+  }
+  #slide-9 article {
+    padding-top: 22px;
+  }
+  #slide-9 .row {
+    padding: 7px 0;
+  }
+  #slide-9 h2 {
+    margin: 8px 0;
+  }
+}
+@media (max-width: 800px) and (max-height: 750px) {
+  .story:not(#slide-9) {
+    padding-top: 32svh;
+  }
+  .story:not(#slide-9) .photo {
+    height: 32svh;
+  }
+  .fan {
+    top: 32svh;
+  }
+}
+@media (max-width: 800px) and (orientation: landscape) {
+  .title {
+    top: 88px;
+  }
+  .script {
+    font-size: 36px;
+  }
+  h1 {
+    font-size: min(14vw, 74px);
+  }
+  .gate {
+    width: 110%;
+  }
+}
+main {
+  scroll-behavior: auto;
+  overscroll-behavior-y: contain;
+}
+main.moving {
+  scroll-snap-type: none;
+}
+.clouds {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: min(40vw, 64vh);
+  aspect-ratio: 660/310;
+  pointer-events: none;
+  z-index: 2;
+  --side: 1;
+}
+.clouds.east {
+  left: auto;
+  right: 0;
+  --side: -1;
+  width: min(38vw, 62vh);
+}
+.clouds:before,
+.clouds:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/assets/cloud-bank.svg) bottom left/contain no-repeat;
+  transform: scaleX(var(--side));
+  transform-origin: center;
+}
+.clouds:before {
+  opacity: 0.5;
+  translate: calc(var(--side) * -9%) -12%;
+  filter: saturate(0.65);
+}
+.clouds:after {
+  filter: drop-shadow(0 -3px 8px #391d121a);
+}
+footer:not(.ink) > span,
+footer:not(.ink) > div {
+  color: white;
+  text-shadow: 0 1px 5px #18332e;
+}
+footer:not(.ink) > div button {
+  background: #143f39a6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clouds {
+    translate: calc(var(--side) * var(--distance, 0) * -155%)
+      calc(var(--shift, 0px) * 0.08);
+    opacity: calc(1 - var(--distance, 0) * 1.55);
+  }
+  .clouds:before {
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  .clouds.east:before {
+    animation-delay: -5s;
+  }
+  .gate {
+    scale: calc(1 + var(--distance, 0) * 0.2);
+    transform-origin: 0 65%;
+  }
+  .title {
+    animation: none;
+    transform: translateY(calc(var(--shift, 0px) * -0.72));
+  }
+  .arrive .title > * {
+    animation: appear 0.7s both;
+  }
+  .arrive .title h1 {
+    animation-delay: 0.16s;
+  }
+  .arrive .title .route {
+    animation-delay: 0.22s;
+  }
+  .sky:before {
+    translate: 0 calc(var(--shift, 0px) * -0.18);
+  }
+  .active article {
+    animation: none;
+  }
+  /* A shared vertical offset keeps the lines together as they part sideways. */
+  .story article {
+    translate: 0 calc(var(--shift, 0px) * -0.58);
+  }
+  .title,
+  .story article {
+    opacity: clamp(0, 1.08 - var(--distance, 0) * 2.55, 1);
+  }
+  .title > *,
+  article > * {
+    --exit: min(22vw, 190px);
+    transform: translateX(calc(var(--distance, 0) * var(--exit)));
+  }
+  .title h1,
+  article > h2,
+  article > small,
+  article > .row:nth-child(odd),
+  article > .policy:nth-child(odd) {
+    --exit: max(-22vw, -190px);
+  }
+  .photo img {
+    scale: calc(1 + var(--distance, 0) * 0.13);
+    animation: breathe 16s ease-in-out infinite alternate;
+    animation-composition: add;
+  }
+  #slide-4 img {
+    filter: sepia(calc(var(--distance, 0) * 0.75))
+      brightness(calc(1 + var(--distance, 0) * 0.32));
+  }
+  #slide-7 .photo:after {
+    background-color: rgb(255 248 235 / calc(var(--distance, 0) * 0.74));
+  }
+  .active .row,
+  .active .policy {
+    animation: row-in 0.42s both;
+    animation-delay: calc(var(--order) * 0.04s);
+  }
+  dialog[open] {
+    animation: reveal 0.44s both;
+  }
+}
+@keyframes drift {
+  to {
+    transform: scaleX(var(--side)) translate(7%, 6%);
+  }
+}
+@keyframes breathe {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.07;
+  }
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    translate: 7px 0;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (max-width: 800px) {
+  .clouds,
+  .clouds.east {
+    width: 60vw;
+    bottom: 0;
+  }
+  .clouds.east {
+    width: 56vw;
+  }
+  footer:not(.ink) > span {
+    background: #143f39cf;
+    padding: 6px 9px;
+    border-radius: 30px;
+  }
+  footer:not(.ink) > button {
+    bottom: 42px;
+    text-shadow: 0 1px 5px #182b25;
+  }
+}
+.story article > :nth-child(3) {
+  --order: 0;
+}
+.story article > :nth-child(4) {
+  --order: 1;
+}
+.story article > :nth-child(5) {
+  --order: 2;
+}
+.story article > :nth-child(6) {
+  --order: 3;
+}
+.story article > :nth-child(7) {
+  --order: 4;
+}
+.story article > :nth-child(8) {
+  --order: 5;
+}
+.story article > :nth-child(9) {
+  --order: 6;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  .clouds,
+  .clouds.east {
+    position: fixed;
+    bottom: -1.4vw;
+  }
+
+  .sky {
+    animation: skyline 18s ease-in-out infinite alternate;
+  }
+  .arrive .script:before,
+  .arrive .script:after {
+    animation: gild 1.6s both;
+  }
+}
+@keyframes skyline {
+  to {
+    scale: 1.045;
+    translate: 0 -1%;
+  }
+}
+@keyframes gild {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+}
+@media (min-width: 801px) {
+  footer:not(.ink) > span {
+    background: #133e39c4;
+    padding: 8px 14px;
+    border-radius: 50px;
   }
 }
 
-html {
-  height: 100%;
+h2,
+h3,
+p {
+  text-wrap: pretty;
+}
+h2 {
+  text-wrap: balance;
+}
+.action,
+.again,
+.policy {
+  font-weight: 700;
+}
+.price,
+footer > span,
+.row b {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.price {
+  letter-spacing: -0.025em;
+}
+.price span {
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+aside .policy {
+  font-weight: 400;
+}
+@media (max-width: 800px) {
+  article {
+    padding-block: 3.5svh 90px;
+  }
+  p {
+    font-size: clamp(17px, 4.55vw, 19px);
+    line-height: 1.47;
+  }
+  .action,
+  .again {
+    font-size: 16px;
+  }
+  strong {
+    font-size: 20px;
+  }
+  .row {
+    font-size: 15px;
+  }
+  .row b {
+    flex-basis: 86px;
+  }
+  .script {
+    gap: 14px;
+  }
+  .script:before,
+  .script:after {
+    width: 13vw;
+  }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+/* Travel with the scroll position. Wing beats run on a separate clock. */
+.flock {
+  position: absolute;
+  top: 14%;
+  left: 73%;
+  width: clamp(75px, 8vw, 148px);
+  aspect-ratio: 2;
+  pointer-events: none;
+  color: #503928;
+}
+.bird {
+  position: absolute;
+  width: 43%;
+  top: 44%;
+  rotate: -12deg;
+  --travel: 66vw;
+  --rise: 23vh;
+  --beat: 1.05s;
+  --phase: -0.6s;
+}
+.bird:nth-child(2) {
+  width: 31%;
+  left: 55%;
+  top: 3%;
+  rotate: 8deg;
+  --travel: 74vw;
+  --rise: 15vh;
+  --beat: 0.92s;
+  --phase: -0.2s;
+}
+.bird:nth-child(3) {
+  width: 24%;
+  left: 73%;
+  top: 74%;
+  rotate: -6deg;
+  --travel: 55vw;
+  --rise: 29vh;
+  --beat: 0.82s;
+  --phase: -0.44s;
+}
+.bird svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+  fill: currentColor;
+}
+.bird path {
+  transform-origin: 21px 14px;
+}
+@media (max-width: 800px) {
+  .flock {
+    left: 63%;
+    top: 42%;
+    width: 18vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bird {
+    translate: calc(var(--distance, 0) * var(--travel))
+      calc(var(--distance, 0) * var(--rise) * -1);
+    opacity: calc(1.25 - var(--distance, 0) * 2.1);
+  }
+  .arrive .bird path {
+    animation: wingbeat var(--beat) ease-in-out var(--phase) infinite;
+  }
+  .arrive .bird svg {
+    animation: glide 1.35s cubic-bezier(0.16, 0.67, 0.27, 1) both;
+  }
+  .arrive .gate {
+    animation: gate-rise 1.22s cubic-bezier(0.2, 0.68, 0.25, 1) both;
+  }
+  .arrive .clouds {
+    animation: cloud-return 1.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes wingbeat {
+  0%,
+  52%,
+  100% {
+    transform: scaleY(1);
+  }
+  24% {
+    transform: scaleY(-0.54);
+  }
+  74% {
+    transform: scaleY(0.87);
+  }
+}
+@keyframes glide {
+  from {
+    opacity: 0;
+    transform: translate(-130%, 65%) rotate(12deg);
+  }
+}
+@keyframes gate-rise {
+  from {
+    translate: 0 5%;
+    opacity: 0.55;
+  }
+}
+@keyframes cloud-return {
+  from {
+    transform: translateX(calc(var(--side) * -50%));
+  }
 }
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Keep the corridor's vanishing point and sunset in the portrait crop. */
+#slide-9 .photo img {
+  object-position: 30% center;
+}
+#slide-10 .photo img {
+  object-position: 74% center;
+}
+@media (max-width: 800px) {
+  #slide-9 .photo img {
+    object-position: 30% center;
+    transform-origin: 30% center;
+  }
+  #slide-10 .photo img {
+    transform-origin: 74% center;
+  }
+  #slide-11 .photo img {
+    object-position: center 94%;
+  }
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+.photo picture {
+  display: contents;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story:not([data-near]) .photo img,
+  .hero:not([data-near]) .sky,
+  .hero:not([data-near]) .clouds:before {
+    animation-play-state: paused;
+  }
+  .moving [data-near] .photo img {
+    will-change: transform;
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  /* Keep the text block together while the photo scrolls behind it. */
+  .hero .title,
+  .story article {
+    translate: none;
+    transform: translate3d(0, calc(var(--shift, 0px) * -0.76), 0);
+  }
+  .title > *,
+  article > * {
+    transform: translate3d(calc(var(--distance, 0) * var(--exit)), 0, 0);
   }
 }
