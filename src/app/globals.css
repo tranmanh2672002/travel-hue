@@ -803,9 +803,7 @@ footer:not(.ink) > div button {
   }
   .title h1,
   article > h2,
-  article > small,
-  article > .row:nth-child(odd),
-  article > .policy:nth-child(odd) {
+  article > small {
     --exit: max(-22vw, -190px);
   }
   .photo img {
@@ -819,11 +817,6 @@ footer:not(.ink) > div button {
   }
   #slide-7 .photo:after {
     background-color: rgb(255 248 235 / calc(var(--distance, 0) * 0.74));
-  }
-  .active .row,
-  .active .policy {
-    animation: row-in 0.42s both;
-    animation-delay: calc(var(--order) * 0.04s);
   }
   dialog[open] {
     animation: reveal 0.44s both;
@@ -840,12 +833,6 @@ footer:not(.ink) > div button {
   }
   to {
     scale: 1.07;
-  }
-}
-@keyframes row-in {
-  from {
-    opacity: 0;
-    translate: 7px 0;
   }
 }
 @keyframes reveal {
@@ -873,28 +860,6 @@ footer:not(.ink) > div button {
     text-shadow: 0 1px 5px #182b25;
   }
 }
-.story article > :nth-child(3) {
-  --order: 0;
-}
-.story article > :nth-child(4) {
-  --order: 1;
-}
-.story article > :nth-child(5) {
-  --order: 2;
-}
-.story article > :nth-child(6) {
-  --order: 3;
-}
-.story article > :nth-child(7) {
-  --order: 4;
-}
-.story article > :nth-child(8) {
-  --order: 5;
-}
-.story article > :nth-child(9) {
-  --order: 6;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .clouds,
   .clouds.east {
@@ -1138,5 +1103,30 @@ aside .policy {
   .title > *,
   article > * {
     transform: translate3d(calc(var(--distance, 0) * var(--exit)), 0, 0);
+  }
+}
+
+/* Keep each list together and let scroll progress drive its entire transition. */
+@media (prefers-reduced-motion: no-preference) {
+  #slide-9 article > .row,
+  #slide-10 article > .policy {
+    --exit: min(12vw, 96px);
+  }
+}
+@media (max-width: 800px) and (max-height: 760px) {
+  #slide-9,
+  #slide-10 {
+    padding-top: 27svh;
+  }
+  #slide-9 .photo,
+  #slide-10 .photo {
+    height: 27svh;
+  }
+  #slide-9 article,
+  #slide-10 article {
+    padding-top: 16px;
+  }
+  #slide-9 .row {
+    padding-block: 5px;
   }
 }
